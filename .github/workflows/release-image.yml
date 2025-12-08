@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+    # Pattern matched against refs/tags
+    tags:        
+      - '*'           # Push events to every tag not containing /
+
+jobs:
+  build:
+    runs-on: [arc-runners-org]
+    uses: leoligz-org/reusable-workflows/.github/workflows/release-image.yml@feat/workflow-call
+    secrets: inherit # This passes all available secrets to the called workflow
+    with:
+      ghcr: true
+      private: true
